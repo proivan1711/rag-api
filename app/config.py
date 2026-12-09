@@ -219,6 +219,7 @@ AWS_SECRET_ACCESS_KEY = get_env_variable("AWS_SECRET_ACCESS_KEY", "")
 GOOGLE_API_KEY = get_env_variable("GOOGLE_API_KEY", "")
 GOOGLE_KEY = get_env_variable("GOOGLE_KEY", GOOGLE_API_KEY)
 RAG_GOOGLE_API_KEY = get_env_variable("RAG_GOOGLE_API_KEY", GOOGLE_KEY)
+RAG_OLLAMA_API_KEY = get_env_variable("RAG_OLLAMA_API_KEY", "")
 AWS_SESSION_TOKEN = get_env_variable("AWS_SESSION_TOKEN", "")
 GOOGLE_APPLICATION_CREDENTIALS = get_env_variable("GOOGLE_APPLICATION_CREDENTIALS", "")
 env_value = get_env_variable("RAG_CHECK_EMBEDDING_CTX_LENGTH", "True").lower()
@@ -279,7 +280,11 @@ def init_embeddings(provider, model, dimensions=None):
     elif provider == EmbeddingsProvider.OLLAMA:
         from langchain_ollama import OllamaEmbeddings
 
-        return OllamaEmbeddings(model=model, base_url=OLLAMA_BASE_URL)
+        return OllamaEmbeddings(
+            model=model, 
+            base_url=OLLAMA_BASE_URL, 
+            headers=({"Authorization": "Bearer " + RAG_OLLAMA_API_KEY} if RAG_OLLAMA_API_KEY else None)
+        ) 
     elif provider == EmbeddingsProvider.GOOGLE_GENAI:
         from langchain_google_genai import GoogleGenerativeAIEmbeddings
 
