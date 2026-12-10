@@ -283,7 +283,7 @@ def init_embeddings(provider, model, dimensions=None):
         return OllamaEmbeddings(
             model=model, 
             base_url=OLLAMA_BASE_URL, 
-            headers=({"Authorization": "Bearer " + RAG_OLLAMA_API_KEY} if RAG_OLLAMA_API_KEY else None)
+            client_kwargs=(dict(headers={"Authorization":  "Bearer " + RAG_OLLAMA_API_KEY if RAG_OLLAMA_API_KEY else None}))
         ) 
     elif provider == EmbeddingsProvider.GOOGLE_GENAI:
         from langchain_google_genai import GoogleGenerativeAIEmbeddings
